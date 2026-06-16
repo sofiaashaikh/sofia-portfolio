@@ -11,5 +11,3 @@ cinematic, minimalist portfolio interface built to showcase production-ready art
 * dynamic access profiles (recruiter / developer / adventurer)
 * responsive slider configurations
 * interactive developer terminal console hidden matrix
-
-built for high performance.

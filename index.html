@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofia Fatima | AI & ML Engineer</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#141414">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/sf-pro-display');
+        :root {
+            --bg-main: #141414;
+            --bg-card: #222222;
+            --bg-modal: #181818;
+            --accent: #E50914;
+            --text-main: #ffffff;
+            --success: #4ADE80;
+            --chat-bot: #333333;
+            --border-color: #333333;
+        }
+        body.theme-minimal {
+            --bg-main: #0B0F19;
+            --bg-card: #111827;
+            --bg-modal: #1E293B;
+            --accent: #A78BFA;
+            --text-main: #F8FAFC;
+            --success: #34D399;
+            --chat-bot: #1E293B;
+            --border-color: #334155;
+        }
+        body.theme-stalker {
+            --bg-main: #050000;
+            --bg-card: #1a0000;
+            --bg-modal: #110000;
+            --accent: #ff0000;
+            --text-main: #ffcccc;
+            --success: #ff0000;
+            --chat-bot: #220000;
+            --border-color: #440000;
+            filter: contrast(1.2);
+        }
+        .bg-main { background-color: var(--bg-main) !important; transition: background-color 0.4s ease; }
+        .bg-card { background-color: var(--bg-card) !important; transition: background-color 0.4s ease; }
+        .bg-modal { background-color: var(--bg-modal) !important; transition: background-color 0.4s ease; }
+        .bg-accent { background-color: var(--accent) !important; transition: background-color 0.4s ease; }
+        .text-accent { color: var(--accent) !important; transition: color 0.4s ease; }
+        .text-success { color: var(--success) !important; transition: color 0.4s ease; }
+        .border-dynamic { border-color: var(--border-color) !important; transition: border-color 0.4s ease; }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: -0.02em;
+            transition: background-color 0.4s ease, color 0.4s ease, filter 0.4s ease;
+        }
+
+        #splash-screen {
+            position: fixed; inset: 0; background-color: #141414; z-index: 9999999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+        #splash-svg {
+            width: 100%; max-width: 1000px;
+            transform: scale(1); opacity: 1;
+            transition: transform 1.8s cubic-bezier(0.6, 0.05, 0.15, 0.95), opacity 0.4s linear 1.2s;
+        }
+        #splash-svg.zoom { transform: scale(45); opacity: 0; }
+        .pulse-hint { color: rgba(255,255,255,0.3); font-size: 0.9rem; letter-spacing: 3px; margin-top: -40px; animation: pulse 2s infinite; text-transform: uppercase; font-weight: bold; transition: opacity 0.3s; }
+        @keyframes pulse { 0% { opacity: 0.2; } 50% { opacity: 0.8; } 100% { opacity: 0.2; } }
+
+        #intro-screen {
+            position: fixed; inset: 0; background-color: #141414; z-index: 999999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: opacity 0.5s ease;
+        }
+        
+        .profile-card { cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+        .profile-card:hover .profile-name { color: #ffffff; }
+        .profile-icon { width: 120px; height: 120px; border-radius: 12px; position: relative; overflow: hidden; box-sizing: border-box; border: 3px solid transparent; transition: border-color 0.2s ease, transform 0.2s ease; }
+        @media (min-width: 768px) { .profile-icon { width: 160px; height: 160px; } }
+        .profile-card:hover .profile-icon { border-color: #ffffff; transform: scale(1.05); }
+        .profile-name { color: #808080; font-size: 1.25rem; font-weight: 500; transition: color 0.2s ease; }
+
+        .monster-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .eyes { display: flex; gap: 2rem; margin-bottom: 0.5rem; position: relative; }
+        .eye { width: 12px; height: 12px; background: black; border-radius: 50%; position: relative; }
+        .eye::after { content: ''; position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; background: white; border-radius: 50%; }
+        .blush { position: absolute; top: 8px; width: 8px; height: 4px; background: rgba(255,255,255,0.4); border-radius: 50%; filter: blur(2px); }
+        .blush.left { left: -12px; } .blush.right { right: -12px; }
+        .mouth { width: 40px; height: 15px; border-bottom: 4px solid black; border-radius: 0 0 50% 50%; transform: rotate(-5deg); }
+
+        .glitch-container { position: fixed; inset: 0; background: #000; z-index: 99999999; display: none; align-items: center; justify-content: center; overflow: hidden; }
+        body.theme-stalker .glitch-container { display: flex; }
+        .glitch-text { color: white; font-size: 3rem; font-weight: 900; text-transform: uppercase; position: relative; text-align: center; letter-spacing: 2px; animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite; }
+        @media (min-width: 768px) { .glitch-text { font-size: 7rem; } }
+        .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .glitch-text::before { left: 4px; text-shadow: -2px 0 #ff00c1; clip: rect(44px, 450px, 56px, 0); animation: glitch-anim 2s infinite linear alternate-reverse; }
+        .glitch-text::after { left: -4px; text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1; clip: rect(44px, 450px, 56px, 0); animation: glitch-anim2 3s infinite linear alternate-reverse; }
+
+        @keyframes glitch-anim { 0% { clip: rect(15px, 9999px, 86px, 0); transform: skew(0.3deg); } 20% { clip: rect(42px, 9999px, 73px, 0); transform: skew(0.2deg); } 40% { clip: rect(23px, 9999px, 88px, 0); transform: skew(0.3deg); } 60% { clip: rect(48px, 9999px, 77px, 0); transform: skew(0.5deg); } 80% { clip: rect(83px, 9999px, 8px, 0); transform: skew(0.7deg); } 100% { clip: rect(90px, 9999px, 53px, 0); transform: skew(0.8deg); } }
+        @keyframes glitch-anim2 { 0% { clip: rect(65px, 9999px, 100px, 0); transform: skew(0.5deg); } 20% { clip: rect(57px, 9999px, 88px, 0); transform: skew(0.7deg); } 40% { clip: rect(78px, 9999px, 55px, 0); transform: skew(0.3deg); } 60% { clip: rect(19px, 9999px, 4px, 0); transform: skew(0.4deg); } 80% { clip: rect(41px, 9999px, 16px, 0); transform: skew(0.5deg); } 100% { clip: rect(97px, 9999px, 80px, 0); transform: skew(0.9deg); } }
+        @keyframes glitch-skew { 0% { transform: skew(0deg); } 20% { transform: skew(-2deg); } 40% { transform: skew(2deg); } 60% { transform: skew(-1deg); } 80% { transform: skew(1deg); } 100% { transform: skew(0deg); } }
+
+        .brand-logo { color: var(--accent); font-weight: 900; letter-spacing: 1px; font-size: 1.5rem; text-transform: uppercase; transition: color 0.4s ease; }
+        .hero-v-gradient { background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, var(--bg-main) 100%); transition: background 0.4s ease; }
+        .hero-h-gradient { background: linear-gradient(to right, var(--bg-main) 0%, rgba(0,0,0,0) 100%); transition: background 0.4s ease; }
+        .modal-gradient { background: linear-gradient(to top, var(--bg-modal) 0%, var(--bg-modal) 40%, transparent 100%); }
+        .btn-primary { background-color: white; color: black; font-weight: bold; padding: 0.6rem 1.5rem; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background-color 0.2s, transform 0.1s; cursor: pointer; }
+        .btn-primary:hover { background-color: rgba(255, 255, 255, 0.75); }
+        .btn-primary:active { transform: scale(0.95); }
+        .btn-secondary { background-color: rgba(109, 109, 110, 0.7); color: white; font-weight: bold; padding: 0.6rem 1.5rem; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; transition: background-color 0.2s, transform 0.1s; cursor: pointer; }
+        .btn-secondary:hover { background-color: rgba(109, 109, 110, 0.4); }
+        .btn-secondary:active { transform: scale(0.95); }
+        .slider-row { display: flex; gap: 0.75rem; overflow-x: auto; scroll-behavior: smooth; padding: 1rem 0 2rem 0; scrollbar-width: none; }
+        .slider-row::-webkit-scrollbar { display: none; }
+        
+        .media-card { min-width: 280px; height: 160px; border-radius: 0.25rem; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); background-color: var(--bg-card); }
+        .media-card:hover { transform: scale(1.05); z-index: 10; box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
+        
+        .cert-card { min-width: 180px; height: 270px; border-radius: 0.25rem; position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); background-color: var(--bg-card); }
+        @media (min-width: 768px) { .cert-card { min-width: 200px; height: 300px; } }
+        .cert-card:hover { transform: scale(1.05); z-index: 10; box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
+
+        .card-bg { position: absolute; inset: 0; z-index: 1; }
+        
+        /* Fade out the typographic text on hover, but keep the gradient background */
+        .card-bg h4 { transition: opacity 0.3s ease; }
+        .media-card:hover .card-bg h4 { opacity: 0; }
+        
+        /* HIDDEN BY DEFAULT, SHOW ON HOVER */
+        .card-content { position: absolute; inset: 0; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%); z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+        .media-card:hover .card-content { opacity: 1; }
+        
+        .cert-content { position: absolute; inset: 0; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; z-index: 3; pointer-events: none; }
+        
+        .card-title { font-size: 1.1rem; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); margin-bottom: 0.25rem; }
+        .card-metric { font-size: 0.75rem; color: var(--success); font-weight: bold; transition: color 0.4s ease;}
+        .card-desc { font-size: 0.75rem; color: #d2d2d2; display: none; margin-top: 0.5rem; }
+        .media-card:hover .card-desc { display: block; }
+        .progress-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background-color: rgba(255,255,255,0.2); z-index: 4; }
+        .progress-fill { height: 100%; background-color: var(--accent); border-radius: 0 2px 2px 0; transition: background-color 0.4s ease;}
+        
+        .title-card-text { font-family: 'SF Pro Display', -apple-system, sans-serif; text-shadow: 2px 2px 10px rgba(0,0,0,0.9); }
+
+        #cinematic-modal, #resume-modal { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; backdrop-filter: blur(10px); }
+        #cinematic-modal.active, #resume-modal.active { opacity: 1; pointer-events: auto; }
+        .modal-content { transform: scale(0.95); transition: transform 0.3s ease; }
+        #cinematic-modal.active .modal-content, #resume-modal.active .modal-content { transform: scale(1); }
+        .nav-scrolled { background-color: var(--bg-main); }
+        
+        .marquee-wrapper { overflow: hidden; white-space: nowrap; display: flex; width: 100%; padding: 1rem 0; position: relative; }
+        .marquee-wrapper::before, .marquee-wrapper::after { content: ''; position: absolute; top: 0; bottom: 0; width: 50px; z-index: 2; pointer-events: none; }
+        .marquee-wrapper::before { left: 0; background: linear-gradient(to right, var(--bg-main), transparent); }
+        .marquee-wrapper::after { right: 0; background: linear-gradient(to left, var(--bg-main), transparent); }
+        .marquee-content { display: flex; gap: 1rem; animation: marquee 40s linear infinite; padding-right: 1rem; }
+        .marquee-content-reverse { display: flex; gap: 1rem; animation: marquee 40s linear infinite reverse; padding-right: 1rem; }
+        .marquee-wrapper:hover .marquee-content, .marquee-wrapper:hover .marquee-content-reverse { animation-play-state: paused; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        
+        .skill-badge { background: var(--bg-card); border: 1px solid var(--border-color); padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: bold; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem; transition: transform 0.3s, border-color 0.3s, background-color 0.3s, color 0.3s; color: var(--text-main); cursor: default; }
+        .skill-badge:hover { transform: scale(1.1); border-color: var(--accent); background-color: rgba(229, 9, 20, 0.1); color: var(--accent); }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: var(--bg-main); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        #terminal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 99999; font-family: 'JetBrains Mono', monospace; padding: 2rem; color: #0f0; overflow-y: auto; backdrop-filter: blur(5px);}
+        #terminal-overlay.active { display: block; }
+        .terminal-input-wrapper { display: none; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+        .terminal-input-wrapper.active { display: flex; }
+        #ai-assistant { position: fixed; bottom: 20px; right: 20px; z-index: 9000; }
+        #ai-window { display: none; width: 320px; height: 400px; background: var(--bg-modal); border: 1px solid var(--border-color); border-radius: 12px; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8); transition: background-color 0.4s ease, border-color 0.4s ease;}
+        #ai-window.active { display: flex; }
+        #chat-log { flex: 1; overflow-y: auto; padding: 1rem; font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .chat-bubble { padding: 0.5rem 0.75rem; border-radius: 8px; max-width: 85%; line-height: 1.4; transition: background-color 0.4s ease;}
+        .chat-bot { background: var(--chat-bot); align-self: flex-start; }
+        .chat-user { background: var(--accent); align-self: flex-end; color: white; }
+        #neural-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.6; pointer-events: auto; }
+        .btn-copy { cursor: pointer; transition: all 0.2s; }
+        .btn-copy:active { transform: scale(0.95); }
+        
+        #stalker-overlay { position: fixed; inset: 0; z-index: 8000; display: none; pointer-events: none; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,0,0,0.05) 2px, rgba(255,0,0,0.05) 4px); align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+        body.theme-stalker #stalker-overlay { display: flex; }
+    </style>
+</head>
+<body class="overflow-hidden" id="body-lock">
+
+    <div id="splash-screen" onclick="startExperience()">
+        <svg id="splash-svg" viewBox="0 0 1000 300">
+            <path id="curve" d="M 50,220 Q 500,60 950,220" fill="transparent" />
+            <text fill="#E50914" font-size="110" font-weight="900" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif" letter-spacing="6">
+                <textPath href="#curve" startOffset="50%" text-anchor="middle">SOFIA FATIMA</textPath>
+            </text>
+        </svg>
+        <div class="pulse-hint absolute bottom-20">Click to start</div>
+    </div>
+
+    <div id="intro-screen">
+        <h1 class="text-3xl md:text-5xl font-bold mb-10 tracking-wide text-white">Who's Watching?</h1>
+        <div class="flex flex-wrap justify-center gap-4 md:gap-8 px-4">
+            
+            <div class="profile-card" onclick="unlockSystem('recruiter', '#0ea5e9', '#0284c7')">
+                <div class="profile-icon" style="background: radial-gradient(circle at 30% 30%, #0ea5e9, #0284c7);">
+                    <div class="monster-face">
+                        <div class="eyes">
+                            <div class="eye"><div class="blush left"></div></div>
+                            <div class="eye"><div class="blush right"></div></div>
+                        </div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <span class="profile-name">Recruiter</span>
+            </div>
+
+            <div class="profile-card" onclick="unlockSystem('developer', '#9ca3af', '#4b5563')">
+                <div class="profile-icon" style="background: radial-gradient(circle at 30% 30%, #9ca3af, #4b5563);">
+                    <div class="monster-face">
+                        <div class="eyes">
+                            <div class="eye"><div class="blush left"></div></div>
+                            <div class="eye"><div class="blush right"></div></div>
+                        </div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <span class="profile-name">Developer</span>
+            </div>
+
+            <div class="profile-card" onclick="triggerStalker()">
+                <div class="profile-icon" style="background: radial-gradient(circle at 30% 30%, #ef4444, #b91c1c);">
+                    <div class="monster-face">
+                        <div class="eyes">
+                            <div class="eye"><div class="blush left"></div></div>
+                            <div class="eye"><div class="blush right"></div></div>
+                        </div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <span class="profile-name">Stalker</span>
+            </div>
+
+            <div class="profile-card" onclick="unlockSystem('adventurer', '#f59e0b', '#d97706')">
+                <div class="profile-icon" style="background: radial-gradient(circle at 30% 30%, #f59e0b, #d97706);">
+                    <div class="monster-face">
+                        <div class="eyes">
+                            <div class="eye"><div class="blush left"></div></div>
+                            <div class="eye"><div class="blush right"></div></div>
+                        </div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <span class="profile-name">Adventurer</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="glitch-container" id="glitch-layer">
+        <div class="glitch-text" data-text="THIS CONTENT IS NOT AVAILABLE">THIS CONTENT IS<br>NOT AVAILABLE</div>
+    </div>
+
+    <div id="main-content" style="opacity: 0; visibility: hidden;">
+        
+        <nav id="navbar" class="fixed top-0 w-full z-50 transition-colors duration-300 bg-gradient-to-b from-black/80 to-transparent px-4 md:px-12 py-4 flex justify-between items-center" role="navigation">
+            <div class="flex items-center gap-8">
+                <a href="#" class="brand-logo">SOFIA FATIMA</a>
+                <div class="hidden md:flex gap-5 text-sm text-gray-200">
+                    <a href="#" class="font-bold text-white hover:text-gray-300 transition">Home</a>
+                    <a href="#projects" class="hover:text-gray-300 transition">Series</a>
+                    <a href="#skills-section" class="hover:text-gray-300 transition">Skills & Tools</a>
+                    <a href="#certifications" class="hover:text-gray-300 transition">Certifications</a>
+                    <a href="#contact" class="hover:text-gray-300 transition">Contact</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-6 text-white">
+                <span id="active-profile-badge" class="text-sm hidden sm:block font-bold">SOFIA_SYS</span>
+                <div id="nav-profile-icon" class="w-8 h-8 rounded cursor-pointer border-2 border-transparent hover:border-white transition" onclick="showProfiles()" aria-label="Switch Profile"></div>
+            </div>
+        </nav>
+
+        <header class="relative h-[85vh] min-h-[650px] w-full bg-main overflow-hidden" id="hero-section">
+            <canvas id="neural-canvas" aria-hidden="true"></canvas>
+            <div class="absolute inset-0 hero-h-gradient pointer-events-none z-10"></div>
+            <div class="absolute inset-0 hero-v-gradient pointer-events-none z-10"></div>
+
+            <div class="absolute inset-0 flex flex-col justify-center px-4 md:px-12 max-w-4xl pt-10 pb-32 z-20 pointer-events-none">
+                
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg pointer-events-auto">Sofia Fatima - AI & ML Engineer</h1>
+                
+                <div class="flex items-center gap-3 text-sm font-bold mb-6 pointer-events-auto">
+                    <span class="border border-gray-400 px-1 text-gray-300">CGPA 8.59</span>
+                </div>
+
+                <p class="text-lg text-gray-200 mb-8 max-w-2xl text-shadow leading-relaxed pointer-events-auto">
+                    Highly motivated, enthusiastic, and analytical Computer Science student and Java Developer bringing creativity and problem-solving expertise to backend architecture, data processing, and building robust SaaS applications. Demonstrated success in delivering automated AI/ML solutions, ensuring data protection, and troubleshooting complex systems.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pointer-events-auto">
+                    <button onclick="openResumeModal()" class="btn-primary" aria-label="Play Resume">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="black" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Play Resume
+                    </button>
+                    <a href="https://linkedin.com/in/sofiaa-shaikh" target="_blank" class="btn-secondary" aria-label="LinkedIn Profile">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn Profile
+                    </a>
+                    <a href="https://github.com/sofiaashaikh" target="_blank" class="btn-secondary" aria-label="GitHub Profile">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg> GitHub
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main class="relative z-20 px-4 md:px-12 -mt-16 pb-20 space-y-12">
+
+            <section id="projects">
+                <h2 class="text-xl font-bold text-white mb-2">Trending Now: Production Repositories</h2>
+                <div class="slider-row" role="region" aria-label="Projects slider">
+                    
+                    <div class="media-card" onclick="openModal('Nano-Mirror AI', 'Research / Neural Computing', 'Engineered a highly optimized Convolutional Neural Network (CNN) with sub-1,000 parameters (<50KB footprint) to solve ARC-AGI visual reasoning tasks with 100% accuracy. Deployed a zero-dependency web application utilizing ONNX Runtime for real-time edge inference.', 'PyTorch, ONNX, JavaScript', 'Sparse Computing, Edge Inference', 'https://github.com/sofiaashaikh/nano-mirror-ai')" role="button" aria-label="View Project Nano-Mirror AI">
+                        <div class="card-bg bg-gradient-to-br from-red-950 via-red-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Nano-Mirror<br><span class="text-red-500 text-lg">AI Engine</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">Constraint Logic</span><h3 class="card-title">Nano-Mirror AI</h3><p class="card-desc">Dense, down-scaled sparse parameter matrix.</p></div>
+                    </div>
+                    
+                    <div class="media-card" onclick="openModal('Vidyut Learning Matrix', 'EdTech / GenAI', 'Designed and deployed a cross-platform educational application integrating Large Language Models (LLMs) including the Gemini AI engine. Engineered a gamified freemium user model, increasing user retention by 30%.', 'Flutter, Firebase, Gemini AI API', 'Prompt Engineering, State Management', 'https://github.com/sofiaashaikh/vidyut')" role="button" aria-label="View Project Vidyut Matrix">
+                        <div class="card-bg bg-gradient-to-br from-cyan-950 via-slate-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Vidyut<br><span class="text-cyan-400 text-lg">Matrix AI</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">Flutter / GenAI</span><h3 class="card-title">Vidyut Matrix</h3><p class="card-desc">Cross-platform contextual learning interface.</p></div>
+                    </div>
+
+                    <div class="media-card" onclick="openModal('Enterprise FinTech Backend', 'FinTech / Architecture', 'Architected a production-ready financial API handling up to 500+ concurrent requests, ensuring Data Integrity and ACID compliance. Implemented Role-Based Access Control (RBAC) and data aggregation logic.', 'Node.js, Express, Sequelize ORM, PostgreSQL', 'ACID Compliance, RBAC, Data Integrity', 'https://github.com/sofiaashaikh/zorvyn-backend')" role="button" aria-label="View Project FinTech Backend">
+                        <div class="card-bg bg-gradient-to-br from-blue-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">FinTech<br><span class="text-blue-400 text-lg">Backend</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">Node.js / PostgreSQL</span><h3 class="card-title">FinTech Backend</h3><p class="card-desc">Production-ready financial API architecture.</p></div>
+                    </div>
+                    
+                    <div class="media-card" onclick="openModal('Network Intrusion Detection System', 'Cybersecurity / ML', 'Developed a predictive model using the NSL-KDD dataset to classify network anomalies with 98% accuracy. Processed real-time network packets with sub-second latency (0.8s), demonstrating proficiency in large-scale data processing.', 'Python, Scikit-Learn, Pandas', 'EDA, Feature Scaling, Packet Processing', 'https://github.com/sofiaashaikh')" role="button" aria-label="View Project NIDS">
+                        <div class="card-bg bg-gradient-to-br from-green-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">NIDS<br><span class="text-green-400 text-lg">Pipeline</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">Machine Learning</span><h3 class="card-title">NIDS Pipeline</h3><p class="card-desc">Real-time network anomaly classification.</p></div>
+                    </div>
+
+                    <div class="media-card" onclick="openModal('Audio Signal Processing', 'Data Science / Deep Learning', 'Managed a dataset of 10,000+ audio files, performing rigorous preprocessing for deep learning classification. Utilized Librosa for signal processing and feature engineering, converting raw audio into Mel-spectrograms.', 'Python, Librosa, NumPy', 'Signal Processing, Mel-spectrograms', 'https://github.com/sofiaashaikh')" role="button" aria-label="View Project Audio Processing">
+                        <div class="card-bg bg-gradient-to-br from-purple-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-xl font-black text-white uppercase tracking-widest leading-tight">Signal<br><span class="text-purple-400">Processing</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">Python / Librosa</span><h3 class="card-title">Signal Processing</h3><p class="card-desc">Deep learning classification data prep.</p></div>
+                    </div>
+                    
+                    <div class="media-card" onclick="openModal('Provia Verification Engine', 'DevOps / Web', 'Developed an automated audit system for developer commits. Automated CI/CD workflows, enforced strict unit testing, and troubleshot pipeline deployments, reducing manual review time by 40%.', 'React.js, Firebase, Vercel, GitHub Actions', 'CI/CD, Headless Architecture, Workflow Automation', 'https://github.com/sofiaashaikh/provia-platform')" role="button" aria-label="View Project Provia Engine">
+                        <div class="card-bg bg-gradient-to-br from-indigo-950 via-slate-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Provia<br><span class="text-indigo-400 text-lg">Engine</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">React / Actions</span><h3 class="card-title">Provia Engine</h3><p class="card-desc">Automated CI/CD developer audit system.</p></div>
+                    </div>
+
+                    <div class="media-card" onclick="openModal('Subsurface Geosteering AI', 'Energy / ML', 'Predicted subsurface formation shifts during horizontal drilling and handled missing real-time sensor inputs to improve geosteering accuracy. Reduced vertical prediction error (RMSE) by 51% from 29.4 ft to 14.25 ft.', 'Python, PyTorch, Pandas', 'Deep Learning, Data Preprocessing', 'https://github.com/sofiaashaikh/rogii-geology-prediction')" role="button" aria-label="View Project Geosteering AI">
+                        <div class="card-bg bg-gradient-to-br from-amber-950 via-amber-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Geosteering<br><span class="text-amber-500 text-lg">Predictor</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">ML / PyTorch</span><h3 class="card-title">Geosteering AI</h3><p class="card-desc">Subsurface formation shifts prediction model.</p></div>
+                    </div>
+
+                    <div class="media-card" onclick="openModal('Nova Spatial Audio', 'HCI / Interactive Media', 'Designed a framework-free, non-contact coordinate spatial analysis installation. Configured real-time frame matrices using OpenCV to dynamically track palms for audio synthesis.', 'OpenCV, Node.js, Web Audio API', 'MediaPipe, Real-time Processing', 'https://github.com/sofiaashaikh/nova-instrument')" role="button" aria-label="View Project Nova Audio">
+                        <div class="card-bg bg-gradient-to-br from-emerald-950 via-slate-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Nova<br><span class="text-emerald-400 text-lg">Audio Synthesizer</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">Computer Vision</span><h3 class="card-title">Nova Audio</h3><p class="card-desc">Non-contact coordinate spatial analysis.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills-section" class="py-4">
+                <h2 class="text-xl font-bold text-white mb-2">Core Skills & Languages</h2>
+                <div class="marquee-wrapper">
+                    <div class="marquee-content">
+                        <!-- Group 1 -->
+                        <span class="skill-badge"><i data-lucide="terminal" class="w-4 h-4 text-yellow-400"></i> Python</span>
+                        <span class="skill-badge"><i data-lucide="brain-circuit" class="w-4 h-4 text-purple-400"></i> Machine Learning</span>
+                        <span class="skill-badge"><i data-lucide="coffee" class="w-4 h-4 text-red-400"></i> Java (OOP)</span>
+                        <span class="skill-badge"><i data-lucide="code-2" class="w-4 h-4 text-yellow-400"></i> JavaScript</span>
+                        <span class="skill-badge"><i data-lucide="file-code" class="w-4 h-4 text-blue-400"></i> C++</span>
+                        <span class="skill-badge"><i data-lucide="smartphone" class="w-4 h-4 text-blue-300"></i> Dart</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> SQL</span>
+                        <span class="skill-badge"><i data-lucide="layout" class="w-4 h-4 text-orange-400"></i> HTML/CSS</span>
+                        <span class="skill-badge"><i data-lucide="shield-check" class="w-4 h-4 text-green-400"></i> Data Protection</span>
+                        <!-- Group 2 (Duplicate for smooth scroll) -->
+                        <span class="skill-badge"><i data-lucide="terminal" class="w-4 h-4 text-yellow-400"></i> Python</span>
+                        <span class="skill-badge"><i data-lucide="brain-circuit" class="w-4 h-4 text-purple-400"></i> Machine Learning</span>
+                        <span class="skill-badge"><i data-lucide="coffee" class="w-4 h-4 text-red-400"></i> Java (OOP)</span>
+                        <span class="skill-badge"><i data-lucide="code-2" class="w-4 h-4 text-yellow-400"></i> JavaScript</span>
+                        <span class="skill-badge"><i data-lucide="file-code" class="w-4 h-4 text-blue-400"></i> C++</span>
+                        <span class="skill-badge"><i data-lucide="smartphone" class="w-4 h-4 text-blue-300"></i> Dart</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> SQL</span>
+                        <span class="skill-badge"><i data-lucide="layout" class="w-4 h-4 text-orange-400"></i> HTML/CSS</span>
+                        <span class="skill-badge"><i data-lucide="shield-check" class="w-4 h-4 text-green-400"></i> Data Protection</span>
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-bold text-white mt-8 mb-2">Frameworks & Tools</h2>
+                <div class="marquee-wrapper">
+                    <div class="marquee-content-reverse">
+                        <!-- Group 1 -->
+                        <span class="skill-badge"><i data-lucide="leaf" class="w-4 h-4 text-green-400"></i> Spring Boot</span>
+                        <span class="skill-badge"><i data-lucide="blocks" class="w-4 h-4 text-cyan-400"></i> React.js</span>
+                        <span class="skill-badge"><i data-lucide="network" class="w-4 h-4 text-orange-500"></i> Scikit-Learn & TensorFlow</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> Pandas & NumPy</span>
+                        <span class="skill-badge"><i data-lucide="server" class="w-4 h-4 text-gray-400"></i> Express & Node.js</span>
+                        <span class="skill-badge"><i data-lucide="smartphone" class="w-4 h-4 text-blue-300"></i> Flutter</span>
+                        <span class="skill-badge"><i data-lucide="git-branch" class="w-4 h-4 text-red-500"></i> Git & GitHub Actions</span>
+                        <span class="skill-badge"><i data-lucide="container" class="w-4 h-4 text-blue-500"></i> Docker</span>
+                        <span class="skill-badge"><i data-lucide="cloud" class="w-4 h-4 text-yellow-500"></i> GCP & Firebase</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> PostgreSQL & SQLite</span>
+                        <!-- Group 2 (Duplicate for smooth scroll) -->
+                        <span class="skill-badge"><i data-lucide="leaf" class="w-4 h-4 text-green-400"></i> Spring Boot</span>
+                        <span class="skill-badge"><i data-lucide="blocks" class="w-4 h-4 text-cyan-400"></i> React.js</span>
+                        <span class="skill-badge"><i data-lucide="network" class="w-4 h-4 text-orange-500"></i> Scikit-Learn & TensorFlow</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> Pandas & NumPy</span>
+                        <span class="skill-badge"><i data-lucide="server" class="w-4 h-4 text-gray-400"></i> Express & Node.js</span>
+                        <span class="skill-badge"><i data-lucide="smartphone" class="w-4 h-4 text-blue-300"></i> Flutter</span>
+                        <span class="skill-badge"><i data-lucide="git-branch" class="w-4 h-4 text-red-500"></i> Git & GitHub Actions</span>
+                        <span class="skill-badge"><i data-lucide="container" class="w-4 h-4 text-blue-500"></i> Docker</span>
+                        <span class="skill-badge"><i data-lucide="cloud" class="w-4 h-4 text-yellow-500"></i> GCP & Firebase</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> PostgreSQL & SQLite</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="certifications">
+                <h2 class="text-xl font-bold text-white mb-2">Licenses & Certifications</h2>
+                <div class="slider-row pb-6">
+                    
+                    <!-- Portrait Netflix-Style Poster Cards for Certifications -->
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-blue-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-blue-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-blue-400 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">Google</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">Data, Data, Everywhere</h3>
+                                <p class="text-xs text-gray-400">Foundations of Data Analytics</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-indigo-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-indigo-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-indigo-400 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">IBM</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">Introduction to Artificial Intelligence</h3>
+                                <p class="text-xs text-gray-400">Core AI Principles</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-cyan-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-cyan-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-cyan-400 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">Microsoft</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">ML Models in Microsoft Azure</h3>
+                                <p class="text-xs text-gray-400">Cloud AI & Machine Learning</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-emerald-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-emerald-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-emerald-400 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">Cisco</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">Data Analytics Essentials</h3>
+                                <p class="text-xs text-gray-400">Networking Academy</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-sky-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-sky-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-sky-400 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">Snowflake</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">Intro to Snowflake for Devs</h3>
+                                <p class="text-xs text-gray-400">Data Engineering</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-yellow-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-yellow-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-yellow-500 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">Google Cloud</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">Introduction to Generative AI</h3>
+                                <p class="text-xs text-gray-400">Cloud Security & GenAI</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-orange-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-orange-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-orange-400 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">Google</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">Crash Course on Python</h3>
+                                <p class="text-xs text-gray-400">Programming Foundations</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-card cursor-default group">
+                        <div class="card-bg bg-gradient-to-br from-red-900 via-gray-900 to-black border border-gray-800 transition group-hover:border-red-500"></div>
+                        <div class="cert-content">
+                            <div class="flex items-center gap-2 text-red-400 mb-4"><i data-lucide="award" class="w-5 h-5"></i><span class="text-xs font-bold uppercase tracking-wider">IBM</span></div>
+                            <div>
+                                <h3 class="text-lg font-black text-white leading-tight mb-2">Intro to Cybersecurity Careers</h3>
+                                <p class="text-xs text-gray-400">Security Fundamentals</p>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="contact" class="bg-card p-8 rounded-lg border border-dynamic mt-12">
+                <h2 class="text-xl font-bold mb-4 text-white">Connect With Me</h2>
+                <div class="flex flex-wrap items-center gap-4">
+                    <span id="email-text" class="text-gray-300 font-mono text-lg select-all">sofiaafatima20@gmail.com</span>
+                    <button onclick="copyEmail()" class="btn-primary btn-copy text-sm py-1.5 px-3" aria-label="Copy email address">
+                        <i data-lucide="copy" class="w-4 h-4"></i> <span id="copy-status">Copy</span>
+                    </button>
+                    <span class="text-gray-300 font-mono text-lg ml-4"></span>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="mt-10 px-4 md:px-12 py-12 text-gray-500 text-sm border-t border-dynamic text-center">
+            <p>© 2026 Sofia Fatima. Deployed for High Performance.</p>
+        </footer>
+    </div>
+
+    <!-- Cinematic Project Modal -->
+    <div id="cinematic-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80" role="dialog" aria-modal="true">
+        <div class="modal-content bg-modal w-full max-w-4xl rounded-lg overflow-hidden relative shadow-2xl border border-dynamic mx-4">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-50 bg-black/50 hover:bg-black text-white rounded-full p-2 transition" aria-label="Close modal"><i data-lucide="x" class="w-6 h-6"></i></button>
+            <div class="relative h-64 md:h-80 w-full bg-black">
+                <div class="absolute inset-0 bg-gray-900 flex items-center justify-center"><i data-lucide="code-2" class="w-24 h-24 text-gray-700"></i></div>
+                <div class="absolute inset-0 modal-gradient"></div>
+                <div class="absolute bottom-6 left-8 right-8">
+                    <h2 id="modal-title" class="text-4xl md:text-5xl font-bold text-white mb-4">Project Title</h2>
+                    <div class="flex gap-4">
+                        <a id="modal-repo-link" href="#" target="_blank" class="btn-primary"><i data-lucide="play" class="w-5 h-5 fill-black"></i> View Code</a>
+                    </div>
+                </div>
+            </div>
+            <div class="p-8 grid md:grid-cols-3 gap-8 text-sm">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 font-bold mb-4">
+                        <span class="border border-gray-600 px-1 text-gray-300">2026</span><span id="modal-domain" class="text-gray-300">Domain</span>
+                    </div>
+                    <p id="modal-desc" class="text-gray-200 leading-relaxed text-base mb-6"></p>
+                </div>
+                <div class="flex flex-col gap-4 text-gray-400">
+                    <div><span class="text-gray-500 block mb-1">Tech Stack:</span><span id="modal-stack" class="text-white"></span></div>
+                    <div><span class="text-gray-500 block mb-1">Skills Demonstrated:</span><span id="modal-skills" class="text-white"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Play Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80" role="dialog" aria-modal="true">
+        <div class="modal-content bg-modal w-full max-w-4xl max-h-[90vh] rounded-lg overflow-hidden relative shadow-2xl border border-dynamic flex flex-col mx-4">
+            <div class="p-6 border-b border-dynamic flex justify-between items-center bg-modal z-10">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-3"><i data-lucide="file-text" class="w-6 h-6 text-accent"></i> Sofia_Shaikh_Resume.pdf</h2>
+                <div class="flex gap-4 items-center">
+                    <a href="Sofia_Shaikh_Resume.pdf" download="Sofia_Shaikh_Resume.pdf" class="text-gray-400 hover:text-white transition flex items-center gap-1 text-sm font-bold bg-card px-3 py-1.5 rounded border border-dynamic" aria-label="Download PDF"><i data-lucide="download" class="w-4 h-4"></i> Download</a>
+                    <button onclick="closeResumeModal()" class="text-gray-400 hover:text-white transition bg-card p-1.5 rounded border border-dynamic" aria-label="Close modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+            <div class="p-6 md:p-10 overflow-y-auto custom-scrollbar text-gray-300 space-y-8 bg-[#1a1a1a]">
+                
+                <!-- Resume Content Rendered -->
+                <div class="text-center border-b border-gray-700 pb-6">
+                    <h1 class="text-4xl font-black text-white tracking-widest mb-2 uppercase">Sofia Fatima</h1>
+                    <p class="text-gray-400 text-sm tracking-widest uppercase">Hyderabad, India | +91 8519995787 | sofiaafatima20@gmail.com</p>
+                </div>
+
+                <section>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Professional Summary</h2>
+                    <p class="leading-relaxed">Highly motivated, enthusiastic, and analytical Computer Science student and Java Developer (8.59 CGPA) bringing creativity and problem-solving expertise to backend architecture, data processing, and building robust SaaS applications. Demonstrated success in delivering automated AI/ML solutions, ensuring data protection, and troubleshooting complex systems.</p>
+                </section>
+
+                <section>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Education</h2>
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="text-white font-bold text-base">Vidya Jyothi Institute of Technology (VJIT)</h3>
+                        <span class="text-gray-400 text-sm">Hyderabad, India</span>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <p class="text-gray-300">Bachelor of Technology in Computer Science (AI & ML)</p>
+                        <span class="text-gray-400 text-sm">Aug 2023 – May 2027</span>
+                    </div>
+                    <p class="text-success font-bold mt-1 text-sm">Current CGPA: 8.59/10.0</p>
+                </section>
+
+                <section>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Technical Skills</h2>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong class="text-white">Hard Skills:</strong> Machine Learning, Data Cleaning (Pandas, NumPy), SQL (PostgreSQL, SQLite), Data Protection</li>
+                        <li><strong class="text-white">Languages:</strong> Python (Proficient), JavaScript (Node.js), Java (OOP, Data Structures), C++, HTML/CSS, Dart</li>
+                        <li><strong class="text-white">Frameworks:</strong> Spring Framework (Spring Boot), React.js, Scikit-Learn, TensorFlow, Express, Sequelize ORM, Flutter</li>
+                        <li><strong class="text-white">Tools/Cloud:</strong> Version Control Systems (Git, GitHub Actions), Docker, Google Cloud Platform (GCP), Postman, Firebase</li>
+                        <li><strong class="text-white">Core Concepts:</strong> Microservices Architecture, DevSecOps, Software Testing, Backend Services, REST APIs, CI/CD</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Projects & Development</h2>
+                    
+                    <div class="mb-5">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-white font-bold text-base">Nano-Mirror AI (ARC-AGI Solver)</h3>
+                            <span class="text-gray-400 text-sm">Apr 2026</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: PyTorch, ONNX, JavaScript, GitHub Pages</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
+                            <li>Engineered a highly optimized Convolutional Neural Network (CNN) with sub-1,000 parameters (<50KB footprint) to solve ARC-AGI visual reasoning tasks with 100% accuracy.</li>
+                            <li>Deployed a zero-dependency web application utilizing ONNX Runtime for real-time, browser-based edge inference without relying on cloud computation.</li>
+                            <li>Resolved spatial boundary limitations by designing custom depthwise and pointwise convolutions, ensuring mathematical purity in geometric mapping.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-5">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-white font-bold text-base">Vidyut – AI Gamified Learning Platform</h3>
+                            <span class="text-gray-400 text-sm">Apr 2026</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Flutter, Firebase, Gemini AI API</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
+                            <li>Designed and deployed a cross-platform educational application (Native APK & Live PWA) integrating Large Language Models (LLMs) including the Gemini AI engine.</li>
+                            <li>Engineered a gamified freemium user model with secure authentication, optimized state management, increasing user retention by 30%.</li>
+                            <li>Implemented production-level deployment practices by securing environment variables against repository scrapers.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-5">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-white font-bold text-base">Enterprise FinTech Backend Architecture</h3>
+                            <span class="text-gray-400 text-sm">Mar 2026 – Apr 2026</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Node.js, Express, Sequelize ORM, PostgreSQL</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
+                            <li>Architected a production-ready financial API handling up to 500+ concurrent requests, ensuring Data Integrity and ACID compliance.</li>
+                            <li>Implemented Role-Based Access Control (RBAC) and data aggregation logic to provide real-time financial insights securely.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-5">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-white font-bold text-base">Network Intrusion Detection System (NIDS)</h3>
+                            <span class="text-gray-400 text-sm">Jan 2026 – Mar 2026</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Python, Scikit-Learn, Pandas</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
+                            <li>Developed a predictive model using the NSL-KDD dataset to classify network anomalies with 98% accuracy.</li>
+                            <li>Processed real-time network packets with sub-second latency (0.8s), demonstrating proficiency in large-scale data processing and cleaning.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Certifications</h2>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong class="text-white">Cisco Networking Academy:</strong> Data Analytics Essentials, Networking Basics, Industrial Networking</li>
+                        <li><strong class="text-white">Programming Institute:</strong> Python Essentials 2, PCAP (Certified Associate in Python Programming)</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Achievements & Leadership</h2>
+                    <ul class="list-disc list-inside space-y-2 text-sm text-gray-400">
+                        <li><strong class="text-white">Cybersecurity Hackathon Winner:</strong> Awarded 'Security Expert Level-1' for excellence in vulnerability assessment.</li>
+                        <li><strong class="text-white">StreetCause PR Coordinator:</strong> Managed a team of 15; utilized Cross-functional Collaboration to coordinate outreach and drive campaign engagement.</li>
+                    </ul>
+                </section>
+                
+            </div>
+        </div>
+    </div>
+
+    <div id="terminal-overlay" role="complementary" aria-label="Terminal Easter Egg">
+        <div id="terminal-text"></div>
+        <div class="terminal-input-wrapper" id="terminal-input-wrapper">
+            <span class="text-blue-400">sofia@sys:~$</span>
+            <input type="text" id="terminal-cmd" class="bg-transparent border-none outline-none text-green-400 flex-1 font-mono" autocomplete="off" spellcheck="false" aria-label="Terminal input">
+        </div>
+    </div>
+
+    <div id="ai-assistant" aria-label="AI Chat Assistant">
+        <div id="ai-window">
+            <div class="bg-card p-3 border-b border-dynamic flex justify-between items-center text-sm font-bold text-white">
+                <div class="flex items-center gap-2"><i data-lucide="bot" class="w-4 h-4 text-blue-400"></i> AI Agent</div>
+                <button onclick="toggleChat()" class="text-gray-400 hover:text-white" aria-label="Close Chat"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="chat-log">
+                <div class="chat-bubble chat-bot text-white">Hello! I'm Sofia's digital assistant. What would you like to know about her engineering background?</div>
+            </div>
+            <div class="p-2 bg-card border-t border-dynamic flex gap-2">
+                <input type="text" id="chat-input" placeholder="Type a message..." class="flex-1 bg-main text-white text-sm px-3 py-2 rounded border border-dynamic outline-none focus:border-blue-500" onkeypress="if(event.key === 'Enter') sendMessage()" aria-label="Chat input">
+                <button onclick="sendMessage()" class="bg-accent px-3 py-2 rounded text-white" aria-label="Send message"><i data-lucide="send" class="w-4 h-4"></i></button>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="absolute bottom-0 right-0 bg-accent text-white p-4 rounded-full shadow-lg hover:scale-105 transition" aria-label="Open Chat">
+            <i data-lucide="message-square" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function startExperience() {
+            const splashScreen = document.getElementById('splash-screen');
+            const splashSvg = document.getElementById('splash-svg');
+            const introScreen = document.getElementById('intro-screen');
+            const hint = document.querySelector('.pulse-hint');
+            
+            splashScreen.onclick = null;
+            splashScreen.style.cursor = 'default';
+            if(hint) hint.style.opacity = '0';
+
+            const audio = new Audio('tudum.mp3');
+            audio.play().catch(e => console.log('Audio playback requires file tudum.mp3'));
+            
+            splashSvg.classList.add('zoom');
+
+            setTimeout(() => {
+                splashScreen.style.opacity = '0';
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    introScreen.style.visibility = 'visible';
+                    introScreen.style.opacity = '1';
+                }, 800);
+            }, 1800);
+        }
+
+        function unlockSystem(profile, color1, color2) {
+            document.getElementById('intro-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro-screen').style.display = 'none';
+                document.getElementById('body-lock').classList.remove('overflow-hidden');
+                
+                const mainContent = document.getElementById('main-content');
+                mainContent.style.visibility = 'visible';
+                mainContent.style.opacity = '1';
+                
+                const badge = document.getElementById('active-profile-badge');
+                const navIcon = document.getElementById('nav-profile-icon');
+                navIcon.style.background = `radial-gradient(circle at 30% 30%, ${color1}, ${color2})`;
+                
+                if(profile === 'recruiter') {
+                    badge.innerText = "ACCESS: RECRUITER";
+                    switchTheme('dark');
+                }
+                if(profile === 'developer') {
+                    badge.innerText = "ACCESS: DEVELOPER";
+                    switchTheme('minimal');
+                }
+                if(profile === 'adventurer') {
+                    badge.innerText = "ACCESS: GUEST";
+                    switchTheme('dark');
+                }
+            }, 500);
+        }
+
+        function triggerStalker() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.body.classList.add('theme-stalker');
+        }
+
+        function showProfiles() {
+            document.getElementById('main-content').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('main-content').style.visibility = 'hidden';
+                document.getElementById('body-lock').classList.add('overflow-hidden');
+                const introScreen = document.getElementById('intro-screen');
+                introScreen.style.display = 'flex';
+                setTimeout(() => {
+                    introScreen.style.opacity = '1';
+                    introScreen.style.visibility = 'visible';
+                }, 50);
+            }, 800);
+        }
+
+        function copyEmail() {
+            const email = document.getElementById('email-text').innerText;
+            navigator.clipboard.writeText(email);
+            const status = document.getElementById('copy-status');
+            status.innerText = "Copied!";
+            setTimeout(() => status.innerText = "Copy", 2000);
+        }
+
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        const heroSection = document.getElementById('hero-section');
+        let width, height, particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        let currentTheme = { particle: 'rgba(255, 255, 255, 0.4)', line: 'rgba(255, 255, 255, 0.15)', accent: '229, 9, 20' };
+
+        function switchTheme(mode) {
+            document.body.classList.remove('theme-minimal', 'theme-stalker');
+            if(mode === 'minimal') {
+                document.body.classList.add('theme-minimal');
+                currentTheme = { particle: 'rgba(167, 139, 250, 0.4)', line: 'rgba(167, 139, 250, 0.15)', accent: '52, 211, 153' };
+            } else if(mode === 'stalker') {
+                document.body.classList.add('theme-stalker');
+                currentTheme = { particle: 'rgba(255, 0, 0, 0.4)', line: 'rgba(255, 0, 0, 0.15)', accent: '255, 0, 0' };
+            } else {
+                currentTheme = { particle: 'rgba(255, 255, 255, 0.4)', line: 'rgba(255, 255, 255, 0.15)', accent: '229, 9, 20' };
+            }
+        }
+
+        function initCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = heroSection.offsetHeight;
+        }
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1.2;
+                this.vy = (Math.random() - 0.5) * 1.2;
+                this.radius = Math.random() * 1.5 + 0.5;
+            }
+            update() {
+                if (this.x > width || this.x < 0) this.vx = -this.vx;
+                if (this.y > height || this.y < 0) this.vy = -this.vy;
+                this.x += this.vx;
+                this.y += this.vy;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = currentTheme.particle;
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            particles = [];
+            let numParticles = (width * height) / 10000;
+            for (let i = 0; i < numParticles; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                if (mouse.x != null) {
+                    let dx = mouse.x - particles[i].x;
+                    let dy = mouse.y - particles[i].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(${currentTheme.accent}, ${1 - distance/mouse.radius})`;
+                        ctx.lineWidth = 1.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 80) {
+                        ctx.beginPath();
+                        let baseColor = currentTheme.line.replace(/rgba?\(|\s+|\)/g, '').split(',');
+                        ctx.strokeStyle = `rgba(${baseColor[0]}, ${baseColor[1]}, ${baseColor[2]}, ${0.15 - distance/533})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        initCanvas();
+        createParticles();
+        animate();
+
+        window.addEventListener('resize', () => { initCanvas(); createParticles(); });
+        canvas.addEventListener('mousemove', (e) => {
+            let rect = canvas.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+        canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) { nav.classList.add('nav-scrolled'); nav.classList.remove('bg-transparent'); } 
+            else { nav.classList.remove('nav-scrolled'); nav.classList.add('bg-transparent'); }
+        });
+
+        const modal = document.getElementById('cinematic-modal');
+        function openModal(title, domain, desc, stack, skills, link) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-domain').innerText = domain;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal-stack').innerText = stack;
+            document.getElementById('modal-skills').innerText = skills;
+            document.getElementById('modal-repo-link').href = link || "https://github.com/sofiaashaikh";
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() { modal.classList.remove('active'); document.body.style.overflow = 'auto'; }
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        const resumeModal = document.getElementById('resume-modal');
+        function openResumeModal() {
+            resumeModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeResumeModal() {
+            resumeModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        resumeModal.addEventListener('click', (e) => { if (e.target === resumeModal) closeResumeModal(); });
+
+        let keySequence = "";
+        const terminalOverlay = document.getElementById('terminal-overlay');
+        const terminalText = document.getElementById('terminal-text');
+        const terminalInputWrapper = document.getElementById('terminal-input-wrapper');
+        const terminalCmd = document.getElementById('terminal-cmd');
+
+        document.addEventListener('keydown', (e) => {
+            if(document.body.classList.contains('theme-stalker')) return;
+            if(document.getElementById('intro-screen').style.display !== 'none' && document.getElementById('splash-screen').style.display !== 'none') return;
+            
+            if(!terminalOverlay.classList.contains('active')) {
+                keySequence += e.key.toLowerCase();
+                if(keySequence.length > 10) keySequence = keySequence.substring(1);
+                if(keySequence.includes("top15")) triggerTerminal();
+            } else if (e.key === 'Escape') {
+                closeTerminal();
+            }
+        });
+
+        function triggerTerminal() {
+            terminalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            terminalInputWrapper.classList.remove('active');
+            
+            const lines = [
+                "ACCESS GRANTED...",
+                "BOOTING SOFIA.SYS v2.0...",
+                "INITIALIZING THEME ENGINE...",
+                "> [DATA] Type 'help' for commands.",
+                "SYSTEM READY."
+            ];
+            
+            terminalText.innerHTML = "";
+            let i = 0;
+            function typeLine() {
+                if(i < lines.length) {
+                    terminalText.innerHTML += lines[i] + "<br>";
+                    i++;
+                    setTimeout(typeLine, 300);
+                } else {
+                    terminalInputWrapper.classList.add('active');
+                    terminalCmd.focus();
+                }
+            }
+            typeLine();
+        }
+
+        function closeTerminal() {
+            terminalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            terminalCmd.value = "";
+        }
+
+        terminalCmd.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toLowerCase();
+                terminalText.innerHTML += `<br><span class="text-blue-400">sofia@sys:~$</span> ${cmd}<br>`;
+                
+                if (cmd === 'help') {
+                    terminalText.innerHTML += `AVAILABLE COMMANDS:<br>- theme --minimal : Switch to soft minimal UI<br>- theme --dark : Switch to cinematic dark UI<br>- clear : Clear terminal window<br>- exit : Close terminal<br>`;
+                } else if (cmd === 'theme --minimal') {
+                    switchTheme('minimal');
+                    terminalText.innerHTML += `> Theme engine updated: Deep Navy / Lavender loaded.<br>`;
+                } else if (cmd === 'theme --dark') {
+                    switchTheme('dark');
+                    terminalText.innerHTML += `> Theme engine updated: Cinematic Dark / Red loaded.<br>`;
+                } else if (cmd === 'clear') {
+                    terminalText.innerHTML = "";
+                } else if (cmd === 'exit') {
+                    closeTerminal();
+                    return;
+                } else if (cmd !== "") {
+                    terminalText.innerHTML += `> Command not found: ${cmd}<br>`;
+                }
+                
+                this.value = "";
+                terminalOverlay.scrollTop = terminalOverlay.scrollHeight;
+            }
+        });
+
+        function toggleChat() { document.getElementById('ai-window').classList.toggle('active'); }
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const log = document.getElementById('chat-log');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            log.innerHTML += `<div class="chat-bubble chat-user">${msg}</div>`;
+            input.value = "";
+            log.scrollTop = log.scrollHeight;
+
+            setTimeout(() => {
+                let response = "For the most accurate answer, I recommend emailing Sofia directly at sofiaafatima20@gmail.com.";
+                const lowerMsg = msg.toLowerCase();
+                
+                if(lowerMsg.match(/(hi|hello|hey)/)) response = "Hello! I'm Sofia's digital assistant. Ask me about her skills, projects, or experience!";
+                else if(lowerMsg.match(/(rate|skill|tech|stack|language)/)) response = "Sofia is highly skilled in Python, PyTorch, React, Flutter, Node.js, and SQL.";
+                else if(lowerMsg.match(/(project|work|portfolio)/)) response = "She has developed advanced architectures like the Subsurface Geosteering AI (PyTorch) and Provia Verification Engine.";
+                else if(lowerMsg.match(/(education|college|vjit|cgpa)/)) response = "She is studying Computer Science (AI & ML) at VJIT Hyderabad, maintaining an 8.59 CGPA.";
+                else if(lowerMsg.match(/(experience|intern|work)/)) response = "Sofia is an AI & ML Engineering student actively building production-ready projects and seeking new opportunities.";
+
+                log.innerHTML += `<div class="chat-bubble chat-bot text-white">${response}</div>`;
+                log.scrollTop = log.scrollHeight;
+            }, 800);
+        }
+    </script>
+</body>
+</html>

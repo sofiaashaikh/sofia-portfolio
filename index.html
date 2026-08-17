@@ -127,13 +127,11 @@
         @media (min-width: 768px) { .cert-card { min-width: 200px; height: 300px; } }
         .cert-card:hover { transform: scale(1.05); z-index: 10; box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
 
-        .card-bg { position: absolute; inset: 0; z-index: 1; }
+        .card-bg { position: absolute; inset: 0; transition: opacity 0.3s; z-index: 1; }
         
-        /* Fade out the typographic text on hover, but keep the gradient background */
         .card-bg h4 { transition: opacity 0.3s ease; }
         .media-card:hover .card-bg h4 { opacity: 0; }
         
-        /* HIDDEN BY DEFAULT, SHOW ON HOVER */
         .card-content { position: absolute; inset: 0; padding: 1rem; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%); z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
         .media-card:hover .card-content { opacity: 1; }
         
@@ -294,11 +292,11 @@
                 <h1 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-lg pointer-events-auto">Sofia Fatima - AI & ML Engineer</h1>
                 
                 <div class="flex items-center gap-3 text-sm font-bold mb-6 pointer-events-auto">
-                    <span class="border border-gray-400 px-1 text-gray-300">CGPA 8.59</span>
+                    <span class="border border-gray-400 px-1 text-gray-300">CGPA 8.58</span>
                 </div>
 
                 <p class="text-lg text-gray-200 mb-8 max-w-2xl text-shadow leading-relaxed pointer-events-auto">
-                    Highly motivated, enthusiastic, and analytical Computer Science student and Java Developer bringing creativity and problem-solving expertise to backend architecture, data processing, and building robust SaaS applications. Demonstrated success in delivering automated AI/ML solutions, ensuring data protection, and troubleshooting complex systems.
+                    Backend Developer and AI Engineering student focused on building production-ready machine learning models and scalable data pipelines. Built custom PyTorch neural networks—reducing predictive error by 51% in a recent geosteering application—and deployed generative AI workflows using strict schema validations.
                 </p>
 
                 <div class="flex flex-wrap gap-4 pointer-events-auto">
@@ -321,6 +319,13 @@
                 <h2 class="text-xl font-bold text-white mb-2">Trending Now: Production Repositories</h2>
                 <div class="slider-row" role="region" aria-label="Projects slider">
                     
+                    <div class="media-card" onclick="openModal('ArchAI: Generative Architecture Engine', 'Generative AI / Architecture', 'Built a generative AI text-to-diagram application using Gemini 2.5 Flash API with strict Pydantic data validation to guarantee syntactically correct Mermaid.js code generation.', 'Python, Streamlit, Gemini API, Pydantic, JavaScript', 'Prompt Engineering, Schema Validation, DOM Manipulation', 'https://github.com/sofiaashaikh')" role="button" aria-label="View Project ArchAI">
+                        <div class="card-bg bg-gradient-to-br from-fuchsia-950 via-gray-900 to-black flex flex-col items-center justify-center p-4 text-center border border-gray-800">
+                            <h4 class="title-card-text text-3xl font-black text-white uppercase tracking-widest leading-none">Arch<br><span class="text-fuchsia-500 text-xl">AI Engine</span></h4>
+                        </div>
+                        <div class="card-content"><span class="card-metric">Python / Streamlit</span><h3 class="card-title">ArchAI</h3><p class="card-desc">Generative text-to-diagram architecture.</p></div>
+                    </div>
+                    
                     <div class="media-card" onclick="openModal('Nano-Mirror AI', 'Research / Neural Computing', 'Engineered a highly optimized Convolutional Neural Network (CNN) with sub-1,000 parameters (<50KB footprint) to solve ARC-AGI visual reasoning tasks with 100% accuracy. Deployed a zero-dependency web application utilizing ONNX Runtime for real-time edge inference.', 'PyTorch, ONNX, JavaScript', 'Sparse Computing, Edge Inference', 'https://github.com/sofiaashaikh/nano-mirror-ai')" role="button" aria-label="View Project Nano-Mirror AI">
                         <div class="card-bg bg-gradient-to-br from-red-950 via-red-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
                             <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Nano-Mirror<br><span class="text-red-500 text-lg">AI Engine</span></h4>
@@ -342,7 +347,7 @@
                         <div class="card-content"><span class="card-metric">Node.js / PostgreSQL</span><h3 class="card-title">FinTech Backend</h3><p class="card-desc">Production-ready financial API architecture.</p></div>
                     </div>
                     
-                    <div class="media-card" onclick="openModal('Network Intrusion Detection System', 'Cybersecurity / ML', 'Developed a predictive model using the NSL-KDD dataset to classify network anomalies with 98% accuracy. Processed real-time network packets with sub-second latency (0.8s), demonstrating proficiency in large-scale data processing.', 'Python, Scikit-Learn, Pandas', 'EDA, Feature Scaling, Packet Processing', 'https://github.com/sofiaashaikh')" role="button" aria-label="View Project NIDS">
+                    <div class="media-card" onclick="openModal('Network Intrusion Detection System', 'Cybersecurity / ML', 'Developed a predictive model using the NSL-KDD dataset to classify network anomalies with 98% accuracy. Processed real-time network packets with sub-second latency (0.8s), demonstrating proficiency in large-scale data processing.', 'Python, Scapy, Isolation Forest', 'Raw Packet Capture, Anomaly Detection', 'https://github.com/sofiaashaikh')" role="button" aria-label="View Project NIDS">
                         <div class="card-bg bg-gradient-to-br from-green-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
                             <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">NIDS<br><span class="text-green-400 text-lg">Pipeline</span></h4>
                         </div>
@@ -356,14 +361,14 @@
                         <div class="card-content"><span class="card-metric">Python / Librosa</span><h3 class="card-title">Signal Processing</h3><p class="card-desc">Deep learning classification data prep.</p></div>
                     </div>
                     
-                    <div class="media-card" onclick="openModal('Provia Verification Engine', 'DevOps / Web', 'Developed an automated audit system for developer commits. Automated CI/CD workflows, enforced strict unit testing, and troubleshot pipeline deployments, reducing manual review time by 40%.', 'React.js, Firebase, Vercel, GitHub Actions', 'CI/CD, Headless Architecture, Workflow Automation', 'https://github.com/sofiaashaikh/provia-platform')" role="button" aria-label="View Project Provia Engine">
+                    <div class="media-card" onclick="openModal('Provia Verification Engine', 'DevOps / Web', 'Developed an automated audit system for developer commits. Automated CI/CD workflows, enforced strict unit testing, and troubleshot pipeline deployments, reducing manual review time by 40%.', 'React.js, Firebase, Headless API, GitHub Actions', 'CI/CD, Headless Architecture, Workflow Automation', 'https://github.com/sofiaashaikh/provia-platform')" role="button" aria-label="View Project Provia Engine">
                         <div class="card-bg bg-gradient-to-br from-indigo-950 via-slate-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
                             <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Provia<br><span class="text-indigo-400 text-lg">Engine</span></h4>
                         </div>
                         <div class="card-content"><span class="card-metric">React / Actions</span><h3 class="card-title">Provia Engine</h3><p class="card-desc">Automated CI/CD developer audit system.</p></div>
                     </div>
 
-                    <div class="media-card" onclick="openModal('Subsurface Geosteering AI', 'Energy / ML', 'Predicted subsurface formation shifts during horizontal drilling and handled missing real-time sensor inputs to improve geosteering accuracy. Reduced vertical prediction error (RMSE) by 51% from 29.4 ft to 14.25 ft.', 'Python, PyTorch, Pandas', 'Deep Learning, Data Preprocessing', 'https://github.com/sofiaashaikh/rogii-geology-prediction')" role="button" aria-label="View Project Geosteering AI">
+                    <div class="media-card" onclick="openModal('Subsurface Geosteering AI', 'Energy / ML', 'Predicted subsurface formation shifts during horizontal drilling and handled missing real-time sensor inputs to improve geosteering accuracy. Reduced vertical prediction error (RMSE) by 51% from 29.4 ft to 14.25 ft.', 'Python, PyTorch (1D-CNN), Pandas', 'Deep Learning, Data Preprocessing', 'https://github.com/sofiaashaikh/rogii-geology-prediction')" role="button" aria-label="View Project Geosteering AI">
                         <div class="card-bg bg-gradient-to-br from-amber-950 via-amber-900 to-gray-900 flex flex-col items-center justify-center p-4 text-center border border-gray-800">
                             <h4 class="title-card-text text-2xl font-black text-white uppercase tracking-widest leading-none">Geosteering<br><span class="text-amber-500 text-lg">Predictor</span></h4>
                         </div>
@@ -410,27 +415,27 @@
                 <div class="marquee-wrapper">
                     <div class="marquee-content-reverse">
                         <!-- Group 1 -->
-                        <span class="skill-badge"><i data-lucide="leaf" class="w-4 h-4 text-green-400"></i> Spring Boot</span>
+                        <span class="skill-badge"><i data-lucide="network" class="w-4 h-4 text-orange-500"></i> PyTorch & Scikit-Learn</span>
                         <span class="skill-badge"><i data-lucide="blocks" class="w-4 h-4 text-cyan-400"></i> React.js</span>
-                        <span class="skill-badge"><i data-lucide="network" class="w-4 h-4 text-orange-500"></i> Scikit-Learn & TensorFlow</span>
-                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> Pandas & NumPy</span>
-                        <span class="skill-badge"><i data-lucide="server" class="w-4 h-4 text-gray-400"></i> Express & Node.js</span>
+                        <span class="skill-badge"><i data-lucide="server" class="w-4 h-4 text-gray-400"></i> Node.js</span>
+                        <span class="skill-badge"><i data-lucide="file-json" class="w-4 h-4 text-emerald-400"></i> Pydantic</span>
+                        <span class="skill-badge"><i data-lucide="play-circle" class="w-4 h-4 text-red-400"></i> Streamlit</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> Pandas & OpenCV</span>
                         <span class="skill-badge"><i data-lucide="smartphone" class="w-4 h-4 text-blue-300"></i> Flutter</span>
-                        <span class="skill-badge"><i data-lucide="git-branch" class="w-4 h-4 text-red-500"></i> Git & GitHub Actions</span>
+                        <span class="skill-badge"><i data-lucide="git-branch" class="w-4 h-4 text-white"></i> Git & GitHub Actions</span>
                         <span class="skill-badge"><i data-lucide="container" class="w-4 h-4 text-blue-500"></i> Docker</span>
-                        <span class="skill-badge"><i data-lucide="cloud" class="w-4 h-4 text-yellow-500"></i> GCP & Firebase</span>
-                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> PostgreSQL & SQLite</span>
+                        <span class="skill-badge"><i data-lucide="terminal-square" class="w-4 h-4 text-green-500"></i> Linux Toolchains</span>
                         <!-- Group 2 (Duplicate for smooth scroll) -->
-                        <span class="skill-badge"><i data-lucide="leaf" class="w-4 h-4 text-green-400"></i> Spring Boot</span>
+                        <span class="skill-badge"><i data-lucide="network" class="w-4 h-4 text-orange-500"></i> PyTorch & Scikit-Learn</span>
                         <span class="skill-badge"><i data-lucide="blocks" class="w-4 h-4 text-cyan-400"></i> React.js</span>
-                        <span class="skill-badge"><i data-lucide="network" class="w-4 h-4 text-orange-500"></i> Scikit-Learn & TensorFlow</span>
-                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> Pandas & NumPy</span>
-                        <span class="skill-badge"><i data-lucide="server" class="w-4 h-4 text-gray-400"></i> Express & Node.js</span>
+                        <span class="skill-badge"><i data-lucide="server" class="w-4 h-4 text-gray-400"></i> Node.js</span>
+                        <span class="skill-badge"><i data-lucide="file-json" class="w-4 h-4 text-emerald-400"></i> Pydantic</span>
+                        <span class="skill-badge"><i data-lucide="play-circle" class="w-4 h-4 text-red-400"></i> Streamlit</span>
+                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> Pandas & OpenCV</span>
                         <span class="skill-badge"><i data-lucide="smartphone" class="w-4 h-4 text-blue-300"></i> Flutter</span>
-                        <span class="skill-badge"><i data-lucide="git-branch" class="w-4 h-4 text-red-500"></i> Git & GitHub Actions</span>
+                        <span class="skill-badge"><i data-lucide="git-branch" class="w-4 h-4 text-white"></i> Git & GitHub Actions</span>
                         <span class="skill-badge"><i data-lucide="container" class="w-4 h-4 text-blue-500"></i> Docker</span>
-                        <span class="skill-badge"><i data-lucide="cloud" class="w-4 h-4 text-yellow-500"></i> GCP & Firebase</span>
-                        <span class="skill-badge"><i data-lucide="database" class="w-4 h-4 text-blue-400"></i> PostgreSQL & SQLite</span>
+                        <span class="skill-badge"><i data-lucide="terminal-square" class="w-4 h-4 text-green-500"></i> Linux Toolchains</span>
                     </div>
                 </div>
             </section>
@@ -546,7 +551,8 @@
                     <button onclick="copyEmail()" class="btn-primary btn-copy text-sm py-1.5 px-3" aria-label="Copy email address">
                         <i data-lucide="copy" class="w-4 h-4"></i> <span id="copy-status">Copy</span>
                     </button>
-                    <span class="text-gray-300 font-mono text-lg ml-4"></span>
+                    <span class="text-gray-500 ml-4 hidden sm:inline">|</span>
+                    <span class="text-gray-300 font-mono text-lg ml-4">+91 8519995787</span>
                 </div>
             </section>
 
@@ -590,9 +596,9 @@
     <div id="resume-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80" role="dialog" aria-modal="true">
         <div class="modal-content bg-modal w-full max-w-4xl max-h-[90vh] rounded-lg overflow-hidden relative shadow-2xl border border-dynamic flex flex-col mx-4">
             <div class="p-6 border-b border-dynamic flex justify-between items-center bg-modal z-10">
-                <h2 class="text-2xl font-bold text-white flex items-center gap-3"><i data-lucide="file-text" class="w-6 h-6 text-accent"></i> Sofia_Shaikh_Resume.pdf</h2>
+                <h2 class="text-2xl font-bold text-white flex items-center gap-3"><i data-lucide="file-text" class="w-6 h-6 text-accent"></i> resume.pdf</h2>
                 <div class="flex gap-4 items-center">
-                    <a href="Sofia_Shaikh_Resume.pdf" download="Sofia_Shaikh_Resume.pdf" class="text-gray-400 hover:text-white transition flex items-center gap-1 text-sm font-bold bg-card px-3 py-1.5 rounded border border-dynamic" aria-label="Download PDF"><i data-lucide="download" class="w-4 h-4"></i> Download</a>
+                    <a href="resume.pdf" download="resume.pdf" class="text-gray-400 hover:text-white transition flex items-center gap-1 text-sm font-bold bg-card px-3 py-1.5 rounded border border-dynamic" aria-label="Download PDF"><i data-lucide="download" class="w-4 h-4"></i> Download</a>
                     <button onclick="closeResumeModal()" class="text-gray-400 hover:text-white transition bg-card p-1.5 rounded border border-dynamic" aria-label="Close modal"><i data-lucide="x" class="w-5 h-5"></i></button>
                 </div>
             </div>
@@ -606,7 +612,7 @@
 
                 <section>
                     <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Professional Summary</h2>
-                    <p class="leading-relaxed">Highly motivated, enthusiastic, and analytical Computer Science student and Java Developer (8.59 CGPA) bringing creativity and problem-solving expertise to backend architecture, data processing, and building robust SaaS applications. Demonstrated success in delivering automated AI/ML solutions, ensuring data protection, and troubleshooting complex systems.</p>
+                    <p class="leading-relaxed">Backend Developer and AI Engineering student focused on building production-ready machine learning models and scalable data pipelines. Built custom PyTorch neural networks—reducing predictive error by 51% in a recent geosteering application—and deployed generative AI workflows using strict schema validations. Strong background connecting complex machine learning logic with reliable backend infrastructure to ship working software.</p>
                 </section>
 
                 <section>
@@ -619,87 +625,92 @@
                         <p class="text-gray-300">Bachelor of Technology in Computer Science (AI & ML)</p>
                         <span class="text-gray-400 text-sm">Aug 2023 – May 2027</span>
                     </div>
-                    <p class="text-success font-bold mt-1 text-sm">Current CGPA: 8.59/10.0</p>
+                    <p class="text-success font-bold mt-1 text-sm">Current CGPA: 8.58/10.0</p>
+                    <p class="text-gray-400 mt-2 text-sm"><strong class="text-white">Core Competencies:</strong> Data Structures & Algorithms (DSA), Machine Learning Systems, Database Management Systems (DBMS), Advanced Object-Oriented Design (OOD)</p>
+                </section>
+                
+                <section>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Experience & Corporate Training</h2>
+                    <div class="mb-5">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-white font-bold text-base">PwC Acceleration Center India</h3>
+                            <span class="text-gray-400 text-sm">Aug 2026</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Advisory Launchpad Trainee</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
+                            <li>Completed a corporate technical advisory program focused on enterprise-level problem solving, data security protocols, and scalable system architecture.</li>
+                        </ul>
+                    </div>
                 </section>
 
                 <section>
-                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Technical Skills</h2>
-                    <ul class="space-y-2 text-sm">
-                        <li><strong class="text-white">Hard Skills:</strong> Machine Learning, Data Cleaning (Pandas, NumPy), SQL (PostgreSQL, SQLite), Data Protection</li>
-                        <li><strong class="text-white">Languages:</strong> Python (Proficient), JavaScript (Node.js), Java (OOP, Data Structures), C++, HTML/CSS, Dart</li>
-                        <li><strong class="text-white">Frameworks:</strong> Spring Framework (Spring Boot), React.js, Scikit-Learn, TensorFlow, Express, Sequelize ORM, Flutter</li>
-                        <li><strong class="text-white">Tools/Cloud:</strong> Version Control Systems (Git, GitHub Actions), Docker, Google Cloud Platform (GCP), Postman, Firebase</li>
-                        <li><strong class="text-white">Core Concepts:</strong> Microservices Architecture, DevSecOps, Software Testing, Backend Services, REST APIs, CI/CD</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Projects & Development</h2>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Technical Projects & Architectures</h2>
                     
                     <div class="mb-5">
                         <div class="flex justify-between items-baseline mb-1">
-                            <h3 class="text-white font-bold text-base">Nano-Mirror AI (ARC-AGI Solver)</h3>
-                            <span class="text-gray-400 text-sm">Apr 2026</span>
+                            <h3 class="text-white font-bold text-base">Subsurface Geosteering AI (rogii-geology-prediction)</h3>
+                            <span class="text-gray-400 text-sm">May 2026 – Present</span>
                         </div>
-                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: PyTorch, ONNX, JavaScript, GitHub Pages</p>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: PyTorch (1D-CNN), Python, Sequential Data Optimization, Scikit-Learn</p>
                         <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
-                            <li>Engineered a highly optimized Convolutional Neural Network (CNN) with sub-1,000 parameters (<50KB footprint) to solve ARC-AGI visual reasoning tasks with 100% accuracy.</li>
-                            <li>Deployed a zero-dependency web application utilizing ONNX Runtime for real-time, browser-based edge inference without relying on cloud computation.</li>
-                            <li>Resolved spatial boundary limitations by designing custom depthwise and pointwise convolutions, ensuring mathematical purity in geometric mapping.</li>
+                            <li>Architected a custom end-to-end 1D-Convolutional Neural Network (1D-CNN) to automate structural interpretation during horizontal drilling, dropping vertical prediction error (RMSE) by 51% (from 29.4ft to 14.25ft).</li>
+                            <li>Implemented memory-downcasting pipelines to maximize processing efficiency by 50% and engineered automated signal restoration frameworks using dynamic linear interpolation for real-time sensor gap mitigation.</li>
                         </ul>
                     </div>
-
+                    
                     <div class="mb-5">
                         <div class="flex justify-between items-baseline mb-1">
-                            <h3 class="text-white font-bold text-base">Vidyut – AI Gamified Learning Platform</h3>
-                            <span class="text-gray-400 text-sm">Apr 2026</span>
+                            <h3 class="text-white font-bold text-base">ArchAI: Generative System Architecture Engine</h3>
+                            <span class="text-gray-400 text-sm">July 2026</span>
                         </div>
-                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Flutter, Firebase, Gemini AI API</p>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Python, Streamlit, Gemini 2.5 API, Pydantic, JavaScript</p>
                         <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
-                            <li>Designed and deployed a cross-platform educational application (Native APK & Live PWA) integrating Large Language Models (LLMs) including the Gemini AI engine.</li>
-                            <li>Engineered a gamified freemium user model with secure authentication, optimized state management, increasing user retention by 30%.</li>
-                            <li>Implemented production-level deployment practices by securing environment variables against repository scrapers.</li>
-                        </ul>
-                    </div>
-
-                    <div class="mb-5">
-                        <div class="flex justify-between items-baseline mb-1">
-                            <h3 class="text-white font-bold text-base">Enterprise FinTech Backend Architecture</h3>
-                            <span class="text-gray-400 text-sm">Mar 2026 – Apr 2026</span>
-                        </div>
-                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Node.js, Express, Sequelize ORM, PostgreSQL</p>
-                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
-                            <li>Architected a production-ready financial API handling up to 500+ concurrent requests, ensuring Data Integrity and ACID compliance.</li>
-                            <li>Implemented Role-Based Access Control (RBAC) and data aggregation logic to provide real-time financial insights securely.</li>
+                            <li>Built a generative AI text-to-diagram application deployed on Streamlit Community Cloud with a custom user interface.</li>
+                            <li>Integrated the Gemini 2.5 Flash API with strict Pydantic data validation to guarantee syntactically correct Mermaid.js code generation.</li>
+                            <li>Wrote custom JavaScript to bypass browser security blocks, allowing users to export high-resolution, transparent PNGs directly from the HTML canvas.</li>
                         </ul>
                     </div>
 
                     <div class="mb-5">
                         <div class="flex justify-between items-baseline mb-1">
                             <h3 class="text-white font-bold text-base">Network Intrusion Detection System (NIDS)</h3>
-                            <span class="text-gray-400 text-sm">Jan 2026 – Mar 2026</span>
+                            <span class="text-gray-400 text-sm">Mar 2026 – May 2026</span>
                         </div>
-                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Python, Scikit-Learn, Pandas</p>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: Python, Scapy, Isolation Forest, Machine Learning</p>
                         <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
-                            <li>Developed a predictive model using the NSL-KDD dataset to classify network anomalies with 98% accuracy.</li>
-                            <li>Processed real-time network packets with sub-second latency (0.8s), demonstrating proficiency in large-scale data processing and cleaning.</li>
+                            <li>Built a real-time network anomaly detection engine using Scapy for raw packet capture and protocol parsing.</li>
+                            <li>Integrated the Isolation Forest machine learning algorithm to identify network threats and anomalies without relying on traditional signature blacklists.</li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-5">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="text-white font-bold text-base">Provia: Sovereign Skill Verification Engine (provia-platform)</h3>
+                            <span class="text-gray-400 text-sm">Sep 2025 – Nov 2025</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-2 font-mono">Tech Stack: React.js, Headless JSON API, GitHub REST API, GitHub Actions</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-400">
+                            <li>Developed a headless portfolio verification platform that tracks live GitHub repository commits to audit developer skills.</li>
+                            <li>Set up CI/CD pipelines in GitHub Actions to isolate environments, reducing production build errors by 40%.</li>
                         </ul>
                     </div>
                 </section>
-
+                
                 <section>
-                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Certifications</h2>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Technical Skills</h2>
                     <ul class="space-y-2 text-sm">
-                        <li><strong class="text-white">Cisco Networking Academy:</strong> Data Analytics Essentials, Networking Basics, Industrial Networking</li>
-                        <li><strong class="text-white">Programming Institute:</strong> Python Essentials 2, PCAP (Certified Associate in Python Programming)</li>
+                        <li><strong class="text-white">AI & Core Engineering:</strong> PyTorch, Computer Vision (OpenCV), Isolation Forest, Custom 1D-CNNs, Deep Learning, Scikit-Learn, Pandas, Pydantic</li>
+                        <li><strong class="text-white">Software Systems & Architectures:</strong> Python, Node.js, React.js, SQL (PostgreSQL, Indexing, ACID Compliance), RESTful APIs, Streamlit</li>
+                        <li><strong class="text-white">Infrastructure & Verification:</strong> Git/GitHub Version Control, CI/CD pipelines (GitHub Actions), Docker, Scapy, Cloud Computing Architecture, Linux Toolchains</li>
                     </ul>
                 </section>
 
                 <section>
-                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Achievements & Leadership</h2>
+                    <h2 class="text-accent text-lg font-bold uppercase tracking-widest mb-3 border-b border-gray-800 pb-1">Achievements & Certifications</h2>
                     <ul class="list-disc list-inside space-y-2 text-sm text-gray-400">
-                        <li><strong class="text-white">Cybersecurity Hackathon Winner:</strong> Awarded 'Security Expert Level-1' for excellence in vulnerability assessment.</li>
-                        <li><strong class="text-white">StreetCause PR Coordinator:</strong> Managed a team of 15; utilized Cross-functional Collaboration to coordinate outreach and drive campaign engagement.</li>
+                        <li><strong class="text-white">Technical Research:</strong> Authored a comprehensive research paper detailing the architectural framework of an automated 'Smart Car Parking System'.</li>
+                        <li><strong class="text-white">Leadership:</strong> Directed team communications and public affairs initiatives as the Head of Public Relations for Street Cause.</li>
+                        <li><strong class="text-white">Certifications:</strong> Cisco Networking Academy (Partner: PCAP – Programming Essentials in Python, Data Analytics Essentials).</li>
                     </ul>
                 </section>
                 
@@ -1052,7 +1063,7 @@
                 if(lowerMsg.match(/(hi|hello|hey)/)) response = "Hello! I'm Sofia's digital assistant. Ask me about her skills, projects, or experience!";
                 else if(lowerMsg.match(/(rate|skill|tech|stack|language)/)) response = "Sofia is highly skilled in Python, PyTorch, React, Flutter, Node.js, and SQL.";
                 else if(lowerMsg.match(/(project|work|portfolio)/)) response = "She has developed advanced architectures like the Subsurface Geosteering AI (PyTorch) and Provia Verification Engine.";
-                else if(lowerMsg.match(/(education|college|vjit|cgpa)/)) response = "She is studying Computer Science (AI & ML) at VJIT Hyderabad, maintaining an 8.59 CGPA.";
+                else if(lowerMsg.match(/(education|college|vjit|cgpa)/)) response = "She is studying Computer Science (AI & ML) at VJIT Hyderabad, maintaining an 8.58 CGPA.";
                 else if(lowerMsg.match(/(experience|intern|work)/)) response = "Sofia is an AI & ML Engineering student actively building production-ready projects and seeking new opportunities.";
 
                 log.innerHTML += `<div class="chat-bubble chat-bot text-white">${response}</div>`;
